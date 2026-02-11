@@ -1,0 +1,26 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Parallel Suite" parallel="tests" thread-count="2">
+
+	<listeners>
+        <listener class-name="utils.ExtentReportManager"/>
+    </listeners>
+
+    <test name="Real Device Motorola">
+        <parameter name="deviceName" value="Moto"/>
+        <parameter name="platformVersion" value="16"/>
+        <parameter name="systemPort" value="8200"/>
+        <classes>
+     		<class name="tests.E2ETesting"/>
+        </classes>
+    </test>
+
+    <!-- <test name="Pixel_Emulator">
+        <parameter name="deviceName" value="Pixel_7_API_36"/>
+        <parameter name="platformVersion" value="16"/>
+        <parameter name="systemPort" value="8201"/>
+        <classes>
+            <class name="tests.E2ETesting"/>
+        </classes>
+    </test>-->
+
+</suite>
